@@ -1,6 +1,6 @@
 # lexmount-python-sdk-quickstart
 
-> After SDK 0.11.0 is published to PyPI, install it with `python -m pip install -r requirements.txt`. Replay lookup requires the replay-enabled backend ([backend PR #654](https://github.com/lexmount/lexmount-nodejs-backend/pull/654)).
+> Install the published SDK 0.12.1 from PyPI with `python -m pip install -r requirements.txt`. Replay lookup requires the replay-enabled backend ([backend PR #654](https://github.com/lexmount/lexmount-nodejs-backend/pull/654)).
 
 > 🇨🇳 [中文版](./README.zh.md)
 
@@ -188,7 +188,7 @@ Run examples from this repository directory so they share the same `.env`.
 
 ## Access your company network with the local proxy
 
-`local_proxy_demo.py` uses SDK **0.11.0**, opens a separate local-network tunnel, then creates a normal cloud browser with that tunnel. Run it on the machine connected to your company network or VPN. Target DNS and TCP connections use this machine's network. The API environment and selected region must have the local proxy gateway deployed, and the project must have `custom_proxy` enabled.
+`local_proxy_demo.py` uses SDK **0.12.1**, opens a separate local-network tunnel, then creates a normal cloud browser with that tunnel. Run it on the machine connected to your company network or VPN. Target DNS and TCP connections use this machine's network. The API environment and selected region must have the local proxy gateway deployed, and the project must have `custom_proxy` enabled.
 
 After installing dependencies and setting credentials, run:
 
@@ -214,7 +214,7 @@ RUN_ID='your-v2-run-id' python browser_agent_takeover.py
 
 ## Browser Agent API
 
-This repository pins **Lexmount SDK 0.11.0**. Run `python -m pip install -r requirements.txt` to install it; a sibling SDK checkout is not required. The server must still have its public Browser Agent API enabled and the project configured for access.
+This repository pins **Lexmount SDK 0.12.1**. Run `python -m pip install -r requirements.txt` to install it; a sibling SDK checkout is not required. The server must still have its public Browser Agent API enabled and the project configured for access.
 
 All new examples use the credential setup described above: existing credentials are reused; on local macOS/Windows terminals, missing credentials start browser sign-in and authorization, then save the returned Project ID and API key.
 
@@ -239,7 +239,7 @@ These examples use the existing credential setup flow described above.
 
 ### Browser Agent installation and regression checks
 
-Activate a disposable Python virtual environment, then run `bash scripts/test-browser-agent.sh` in a clean checkout. It installs the declared `0.11.0` package from PyPI and checks credential setup, recovery and Python syntax without a sibling SDK checkout. These checks use local mocks and do not create real Agents or Runs.
+Activate a disposable Python virtual environment, then run `bash scripts/test-browser-agent.sh` in a clean checkout. It installs the declared `0.12.1` package from PyPI and checks credential setup, recovery and Python syntax without a sibling SDK checkout. These checks use local mocks and do not create real Agents or Runs.
 
 Recovery files bind the original Project ID and API origin, with no API key saved. Reusing a file in another project/service, using an old unscoped file or losing its idempotency key is rejected before any Run request. Reconcile the original task instead of deleting the file and rerunning. On POSIX, file contents and directory entries are synced before POST and after the receipt rename. A known Run ID uses GET/wait even after the seven-day create-key window.
 
@@ -249,7 +249,7 @@ Credential setup matches the other demos: reuse valid Project ID/API Key from `.
 
 Query current-period WebFetch allowance and the past 365 days of WebFetch quota periods, without creating a browser session. Prints response metadata and data. Keep output private if it contains project usage information.
 
-This repository pins the SDK 0.11.0, including current and historical WebFetch usage. Install directly from the package registry; no SDK source checkout is required.
+This repository pins the SDK 0.12.1, including current and historical WebFetch usage. Install directly from the package registry; no SDK source checkout is required.
 
 ```sh
 python -m pip install -r requirements.txt
